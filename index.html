@@ -5,19 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Etienne Becht</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
-    a { color: #0b5cad; }
+    :root {
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0b5cad;
+      --bg: #ffffff;
+      --card: #f6f8fa;
+      --border: #d1d9e0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e6edf3;
+        --muted: #9198a1;
+        --accent: #58a6ff;
+        --bg: #0d1117;
+        --card: #161b22;
+        --border: #30363d;
+      }
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+    h1 { margin: 0; font-size: 2rem; }
+    h2 { font-size: 1.15rem; margin: 3rem 0 1rem; padding-bottom: .4rem; border-bottom: 1px solid var(--border); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Profile links under the name */
+    .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding: 0; list-style: none; }
+    .links a {
+      display: inline-block; padding: .25rem .8rem;
+      border: 1px solid var(--border); border-radius: 999px;
+      font-size: .9rem;
+    }
+    .links a:hover { background: var(--card); text-decoration: none; }
+
+    /* Lists of items in each section */
+    .items { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+    .items a {
+      display: block; padding: .7rem 1rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    }
+    .items a:hover { border-color: var(--accent); text-decoration: none; }
+    .items span { display: block; color: var(--muted); font-size: .85rem; }
+
+    footer { margin-top: 4rem; color: var(--muted); font-size: .8rem; }
   </style>
 </head>
 <body>
-  <h1>Etienne Becht</h1>
 
-  <h2>Paris Immuno-Informatics Summer School 2026</h2>
-  <ul>
-    <li><a href="01_download_geo_data.nb.html">01 – Download GEO data</a></li>
-    <li><a href="02_load_into_seurat_solutions.html">02 – Load into Seurat (solutions)</a></li>
-    <li><a href="03_preprocess_solutions.html">03 – Preprocessing (solutions)</a></li>
-    <li><a href="04_analysis_solutions.html">04 – Analysis (solutions)</a></li>
-  </ul>
+  <header>
+    <h1>Etienne Becht</h1>
+    <ul class="links">
+      <li><a href="https://scholar.google.com/citations?user=xS57A4cAAAAJ">Google Scholar</a></li>
+      <li><a href="https://github.com/ebecht">GitHub</a></li>
+      <li><a href="https://bsky.app/profile/ebecht.bsky.social">Bluesky</a></li>
+      <li><a href="https://www.linkedin.com/in/etienne-becht-8800123b/">LinkedIn</a></li>
+    </ul>
+  </header>
+
+  <!-- To add a new section: copy everything from <section> to </section> and edit it. -->
+  <section>
+    <h2>Immunoinformatics Summer School scRNAseq workshop notebooks, Paris 2026</h2>
+    <ul class="items">
+      <!-- One <li> per link. The <span> line is an optional short description. -->
+      <li><a href="01_download_geo_data.nb.html">01 – Download GEO data</a></li>
+      <li><a href="02_load_into_seurat_solutions.html">02 – Load into Seurat <span>with solutions</span></a></li>
+      <li><a href="03_preprocess_solutions.html">03 – Preprocessing <span>with solutions</span></a></li>
+      <li><a href="04_analysis_solutions.html">04 – Analysis <span>with solutions · large file (45 MB), may take a moment to load</span></a></li>
+    </ul>
+  </section>
+
 </body>
 </html>
